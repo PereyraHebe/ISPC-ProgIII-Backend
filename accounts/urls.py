@@ -1,7 +1,8 @@
 from django.urls import path
-from .views import RegisterView, LoginView
+from .views import RegisterView, VerifyEmailOTPView, RequestEmailOTPView 
 
 urlpatterns = [
     path('register/', RegisterView.as_view(), name='register'),
-    path('login/', LoginView.as_view(), name='login'),
+    path('otp/request/', RequestEmailOTPView.as_view(), name='otp_request'),
+    path('otp/verify/', VerifyEmailOTPView.as_view(), name='otp_verify'),
 ]
